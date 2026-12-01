@@ -3,7 +3,7 @@ clean:
 
 clean-env:
 	rm -rf .idea
-	rm -rf ocaml/
+	rm -rf ../ocaml/
 	rm -rf .opam-root
 	rm -rf _opam
 

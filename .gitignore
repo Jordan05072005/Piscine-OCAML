@@ -1,1 +1,4 @@
 ocaml/
+.local/
+.idea/
+    

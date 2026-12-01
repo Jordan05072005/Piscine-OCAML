@@ -1,1 +1,0 @@
-if exist "/home/jordan/Desktop/Programmation/Etude/42/alternance/Piscine_OCAML/ocaml/root/opam-init/variables.cmd" call "/home/jordan/Desktop/Programmation/Etude/42/alternance/Piscine_OCAML/ocaml/root/opam-init/variables.cmd" >NUL 2>NUL

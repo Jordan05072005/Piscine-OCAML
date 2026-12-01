@@ -1,0 +1,1 @@
+if Test-Path "/home/jordan/Desktop/Programmation/Etude/42/alternance/Piscine_OCAML/ocaml/root/opam-init/variables.ps1" { . "/home/jordan/Desktop/Programmation/Etude/42/alternance/Piscine_OCAML/ocaml/root/opam-init/variables.ps1" *> $null }

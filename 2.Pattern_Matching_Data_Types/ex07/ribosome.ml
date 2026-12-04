@@ -13,7 +13,7 @@ type aminoacid =
 
 type protein = aminoacid list
 
-let generate_helix = fun (n: int): helix ->
+let generate_helix = fun (n: int): helix -> (* Exercice précédent *)
     Random.self_init (); (* Modifier la seed de random *)
     let rec build = fun (n: int) (acc: helix): helix ->
         if (n <= 0) then acc
@@ -26,7 +26,7 @@ let generate_helix = fun (n: int): helix ->
         end
     in build n []
 
-let generate_rna = fun (h: helix): rna ->
+let generate_rna = fun (h: helix): rna -> (* Exercice précédent *)
     let rec acc = fun (h: helix) (comp: rna) ->
         match h with
         | [] -> comp
@@ -51,17 +51,37 @@ let generate_bases_triplets = fun (rna: rna): (nucleobase * nucleobase * nucleob
 
 let decode_arn = fun (rna: rna): protein ->
     let triplets = generate_bases_triplets rna in
-    let rec build = fun (triplets: (nucleobase * nucleobase * nucleobase) list) (protein: protein): protein ->
+        let rec build = fun (triplets: (nucleobase * nucleobase * nucleobase) list) (protein: protein): protein ->
         match triplets with
+        | [] -> protein
         | (a, b, c) :: r ->
             match (a, b, c) with
-                | (U, A, A) ->
-                | (U, A, A) ->
-                | (U, A, A) ->
-                | (U, A, A) ->
+                | (U, A, A) | (U, A, G) | (U, G, A) -> [Stop]
+                | (G, C, A) | (G, C, C) | (G, C, G) | (G, C, U) -> Ala :: build r protein
+                | (A, G, A) | (A, G, G) | (C, G, A) | (C, G, C) | (C, G, G) | (C, G, U) -> Arg :: build r protein
+                | (A, A, C) | (A, A, U) -> Asn :: build r protein
+                | (G, A, C) | (G, A, U) -> Asp :: build r protein
+                | (U, G, C) | (U, G, U) -> Cys :: build r protein
+                | (C, A, A) | (C, A, G) -> Gln :: build r protein
+                | (G, A, A) | (G, A, G) -> Glu :: build r protein
+                | (G, G, A) | (G, G, C) | (G, G, G) | (G, G, U) -> Gly :: build r protein
+                | (C, A, C) | (C, A, U) -> His :: build r protein
+                | (A, U, A) | (A, U, C) | (A, U, U) -> Ile :: build r protein
+                | (C, U, A) | (C, U, C) | (C, U, G) | (C, U, U) | (U, U, A) | (U, U, G) -> Leu :: build r protein
+                | (A, A, A) | (A, A, G) -> Lys :: build r protein
+                | (A, U, G) -> Met :: build r protein
+                | (U, U, C) | (U, U, U) -> Phe :: build r protein
+                | (C, C, C) | (C, C, A) | (C, C, G) | (C, C, U) -> Pro :: build r protein
+                | (U, C, A) | (U, C, C) | (U, C, G) | (U, C, U) | (A, G, U) | (A, G, C) -> Ser :: build r protein
+                | (A, C, A) | (A, C, C) | (A, C, G) | (A, C, U) -> Thr :: build r protein
+                | (U, G, G) -> Trp :: build r protein
+                | (U, A, C) | (U, A, U) -> Tyr :: build r protein
+                | (G, U, A) | (G, U, C) | (G, U, G) | (G, U, U) -> Val :: build r protein
+                | _ -> build r protein
+    in build triplets []
 
 
-(*  Display *)
+(*  Display *) (* Exercice précédent *)
 
 let nucleobase_to_string = fun (b : nucleobase) : string ->
   match b with
@@ -94,10 +114,55 @@ let rec rna_to_string = fun (r : rna) : string ->
   | [] -> ""
   | b :: reste -> nucleobase_to_string b ^ rna_to_string reste
 
+let aminoacid_to_string = fun (a : aminoacid) : string ->
+  match a with
+  | Stop -> "Stop"
+  | Ala -> "Ala"
+  | Arg -> "Arg"
+  | Asn -> "Asn"
+  | Asp -> "Asp"
+  | Cys -> "Cys"
+  | Gln -> "Gln"
+  | Glu -> "Glu"
+  | Gly -> "Gly"
+  | His -> "His"
+  | Ile -> "Ile"
+  | Leu -> "Leu"
+  | Lys -> "Lys"
+  | Met -> "Met"
+  | Phe -> "Phe"
+  | Pro -> "Pro"
+  | Ser -> "Ser"
+  | Thr -> "Thr"
+  | Trp -> "Trp"
+  | Tyr -> "Tyr"
+  | Val -> "Val"
+
+let rec string_of_protein = fun (p : protein) : string ->
+  match p with
+  | [] -> ""
+  | [a] -> aminoacid_to_string a
+  | a :: reste -> aminoacid_to_string a ^ " - " ^ string_of_protein reste
+
 let () =
-  let helix : helix = generate_helix 10 in
+  let helix : helix = generate_helix 100 in
   print_endline ("ADN      : " ^ helix_to_string helix);
   let rna = generate_rna helix in
+  let rna_stop : rna = [
+    A; U; G;    (* 1. Met  *)
+    U; A; A;    (* 2. Stop *)
+    G; C; U;    (* 3. Ala  *)
+    U; U; C;    (* 4. Phe  *)
+    G; G; A;    (* 5. Gly  *)
+    A; A; A;    (* 6. Lys  *)
+    C; C; C;    (* 7. Pro  *)
+    U; G; G;    (* 8. Trp  *)
+    G; U; A;    (* 9. Val  *)
+    C; A; C     (* 10. His *)
+  ] in
   print_endline ("ARN      : " ^ rna_to_string rna);
+  print_endline ("ARN STOP : " ^ rna_to_string rna_stop);
   print_string "Triplets : ";
-  print_triplets (generate_bases_triplets rna)
+  print_triplets (generate_bases_triplets rna);
+  print_endline ("Protéine : " ^ string_of_protein (decode_arn rna));
+  print_endline ("Protéine Rna Stop : " ^ string_of_protein (decode_arn rna_stop));
